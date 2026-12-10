@@ -211,6 +211,22 @@ Then rsync `dist/` into place alongside the rest of the site (see
 "Deploying" below) — `rsync -a --delete` so removed files (a stale asset
 hash from a previous build) don't linger.
 
+### 3D Maze Building
+
+A first-person three.js maze game (TypeScript/Vite), source in the sibling
+`3dmaze/` folder. Like Tessellarium it's deployed as a built app, into a
+`3dmaze/` subdirectory, reachable at `/3dmaze/`. Its Vite config uses
+`base: './'`, so no base-path variable is needed:
+
+```sh
+cd ../3dmaze
+npm run build
+rsync -a --delete dist/ reed@funtimes.xobedistuo.com:/opt/sites/funtimes/3dmaze/
+```
+
+(Without rsync on Windows: `tar -C dist -cf - . | ssh reed@funtimes.xobedistuo.com
+'cd /opt/sites/funtimes && rm -rf 3dmaze && mkdir 3dmaze && tar -xf - -C 3dmaze'`.)
+
 ## Deploying
 
 The site is a plain static directory served by Caddy over HTTPS. `rsync`
@@ -222,7 +238,7 @@ alongside `.git`:
 ```sh
 # The hand-authored games/tools at the site root:
 rsync -a --delete \
-    --exclude .git --exclude .gitignore --exclude .claude --exclude tessellarium \
+    --exclude .git --exclude .gitignore --exclude .claude --exclude tessellarium --exclude 3dmaze \
     ./ reed@funtimes.xobedistuo.com:/opt/sites/funtimes/
 
 # Tessellarium's build output, into its own subdirectory:
