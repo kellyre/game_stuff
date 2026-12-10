@@ -227,6 +227,15 @@ rsync -a --delete dist/ reed@funtimes.xobedistuo.com:/opt/sites/funtimes/3dmaze/
 (Without rsync on Windows: `tar -C dist -cf - . | ssh reed@funtimes.xobedistuo.com
 'cd /opt/sites/funtimes && rm -rf 3dmaze && mkdir 3dmaze && tar -xf - -C 3dmaze'`.)
 
+## Traffic stats
+
+Page views are counted with [GoatCounter](https://www.goatcounter.com), which uses
+no cookies and collects no personal data, so no consent banner is needed. Every page
+loads `analytics.js`, which holds the site code (`funtimes`; dashboard at
+<https://funtimes.goatcounter.com>). Visits from localhost and `file://` aren't counted.
+Tessellarium and 3D Maze Building are separate builds, so each has the GoatCounter
+`<script>` tag directly in its own `index.html`.
+
 ## Deploying
 
 The site is a plain static directory served by Caddy over HTTPS. `rsync`
